@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SOLIS Oecusse Resort · OA 管理原型</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <style>
   :root{
     --bg:#0d1012; --panel:#161b1e; --panel2:#1d2327; --line:#2a3136;
@@ -52,6 +57,8 @@
   header .h-title .en{font-size:11px; color:var(--muted); letter-spacing:.16em; text-transform:uppercase; margin-left:10px}
   header .h-right{display:flex; align-items:center; gap:12px; font-size:12px; color:var(--muted)}
   .badge{border:1px solid var(--gold); color:var(--gold-soft); border-radius:999px; padding:3px 12px; font-size:11px; letter-spacing:.08em}
+  .install-btn{border:1px solid var(--gold); color:var(--gold-soft); background:transparent; border-radius:999px; padding:4px 14px; font-size:12px; cursor:pointer; letter-spacing:.06em}
+  .install-btn:hover{background:rgba(201,168,106,.12)}
   .content{padding:28px; max-width:1280px; width:100%; margin:0 auto}
 
   /* ===== 通用组件 ===== */
@@ -143,6 +150,7 @@
       <div class="h-title"><span id="hCn">驾驶舱</span><span class="en" id="hEn">Dashboard</span></div>
       <div class="h-right">
         <span class="badge">原型演示 · Sample Data</span>
+        <button class="install-btn" id="installApp">安装 App</button>
         <span id="today"></span>
       </div>
     </header>
@@ -482,7 +490,28 @@ function initDate(){
 initNav(); initDate();
 window.addEventListener('hashchange', route);
 route();
+
+/* ===== PWA 安装与离线缓存 ===== */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+const installBtn = document.getElementById('installApp');
+installBtn && installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert('iOS：点浏览器底部分享按钮，选择「添加到主屏幕」即可安装到桌面。');
+  }
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
-<!-- （注：内容由AI生成） -->
