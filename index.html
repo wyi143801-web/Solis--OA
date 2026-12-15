@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOLIS Oecusse Resort · OA 管理原型</title>
+<title>SOLIS Oecusse Resort · 酒店内部管理原型</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1012">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,14 +28,15 @@
   /* ===== 侧边栏 ===== */
   aside{
     width:248px; flex-shrink:0; background:#111517; border-right:1px solid var(--line);
-    display:flex; flex-direction:column; position:sticky; top:0; height:100vh;
+    display:flex; flex-direction:column; position:sticky; top:0; height:100vh; overflow-y:auto;
   }
   .brand{padding:26px 22px 20px; border-bottom:1px solid var(--line)}
   .brand .mark{font-family:"Noto Serif SC",Georgia,serif; font-size:22px; letter-spacing:.22em; color:var(--gold-soft)}
   .brand .sub{font-size:11px; color:var(--muted); letter-spacing:.14em; margin-top:4px}
-  nav{padding:14px 12px; display:flex; flex-direction:column; gap:4px}
+  nav{padding:10px 12px; display:flex; flex-direction:column; gap:3px}
+  .nav-group{font-size:10px; color:var(--muted); letter-spacing:.16em; text-transform:uppercase; padding:14px 12px 6px}
   .nav-item{
-    display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px;
+    display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px;
     color:var(--muted); cursor:pointer; border:1px solid transparent; background:transparent; width:100%; text-align:left;
   }
   .nav-item svg{width:10px; height:10px; flex-shrink:0}
@@ -72,11 +73,12 @@
   .kpi .delta{font-size:11px; margin-top:4px}
   .up{color:var(--green)} .down{color:var(--red)}
 
-  table{width:100%; border-collapse:collapse}
+  .table-wrap{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; min-width:560px}
   th{font-size:11px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; font-weight:500; text-align:left; padding:10px 12px; border-bottom:1px solid var(--line)}
   td{padding:13px 12px; border-bottom:1px solid var(--line); vertical-align:middle}
   tr:last-child td{border-bottom:none}
-  .tag{display:inline-flex; align-items:center; border-radius:999px; padding:3px 11px; font-size:11px; letter-spacing:.04em}
+  .tag{display:inline-flex; align-items:center; border-radius:999px; padding:3px 11px; font-size:11px; letter-spacing:.04em; white-space:nowrap}
   .t-occupied{background:rgba(127,168,201,.15); color:var(--blue)}
   .t-available{background:rgba(127,185,138,.15); color:var(--green)}
   .t-cleaning{background:rgba(216,178,122,.15); color:var(--amber)}
@@ -87,6 +89,7 @@
   .t-high{background:rgba(201,123,111,.15); color:var(--red)}
   .t-mid{background:rgba(216,178,122,.15); color:var(--amber)}
   .t-low{background:rgba(127,168,201,.15); color:var(--blue)}
+  .t-vip{background:rgba(201,168,106,.18); color:var(--gold-soft)}
 
   .btn{border:1px solid var(--line); background:var(--panel2); color:var(--text); border-radius:9px; padding:7px 14px; font-size:12px; cursor:pointer}
   .btn.gold{border-color:var(--gold); color:var(--gold-soft)}
@@ -107,7 +110,7 @@
   .appr-title{font-size:14px}
   .appr-meta{font-size:12px; color:var(--muted); margin-top:4px}
   .appr-amount{font-family:"Noto Serif SC",Georgia,serif; font-size:18px; color:var(--gold-soft); white-space:nowrap}
-  .appr-actions{display:flex; gap:8px; margin-top:12px}
+  .appr-actions{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center}
 
   .task{display:flex; align-items:center; gap:14px; padding:13px 0; border-bottom:1px solid var(--line)}
   .task:last-child{border-bottom:none}
@@ -124,6 +127,10 @@
   .muted{color:var(--muted)}
   .right{text-align:right}
   .footnote{margin-top:26px; font-size:11px; color:var(--muted); text-align:center; letter-spacing:.04em}
+  .note-line{font-size:11px; color:var(--muted); margin-top:3px}
+  .voucher{display:inline-flex; align-items:center; gap:5px; border:1px dashed var(--line); border-radius:8px; padding:4px 10px; font-size:11px; color:var(--muted); background:transparent; cursor:pointer}
+  .voucher.attached{border-style:solid; color:var(--green); border-color:rgba(127,185,138,.4)}
+  .section-gap{margin-top:16px}
 
   @media (max-width:1080px){
     .kpis{grid-template-columns:repeat(2,1fr)}
@@ -133,6 +140,7 @@
     .brand .mark{font-size:16px}
     .brand .sub{display:none}
     nav{padding:10px 8px; gap:2px}
+    .nav-group{display:none}
     .nav-item{padding:9px 10px; gap:10px}
     .nav-item .t{display:block}
     .nav-item .en{display:none}
@@ -143,17 +151,15 @@
 </head>
 <body>
 <div class="app">
-  <!-- ===== 侧边栏 ===== -->
   <aside>
     <div class="brand">
       <div class="mark serif">SOLIS</div>
       <div class="sub">OECUSSE · TIMOR-LESTE</div>
     </div>
     <nav id="nav"></nav>
-    <div class="side-foot">OA Prototype · v01</div>
+    <div class="side-foot">OA Prototype · v02</div>
   </aside>
 
-  <!-- ===== 主区 ===== -->
   <main>
     <header>
       <div class="h-title"><span id="hCn">驾驶舱</span><span class="en" id="hEn">Dashboard</span></div>
@@ -168,17 +174,29 @@
 </div>
 
 <script>
-/* ================= 示例数据（原型内置，不持久化） ================= */
+/* ================= 导航结构 ================= */
 const NAV = [
-  {id:'dashboard', cn:'驾驶舱', en:'Dashboard'},
-  {id:'rooms',     cn:'房态管理', en:'Rooms'},
-  {id:'staff',     cn:'员工排班', en:'Staff & Roster'},
-  {id:'approvals', cn:'审批中心', en:'Approvals'},
-  {id:'finance',  cn:'财务台账', en:'Finance Ledger'},
-  {id:'tasks',     cn:'待办事项', en:'Tasks'},
-  {id:'contacts',  cn:'团队通讯录', en:'Contacts'},
+  {g:'运营 Operations'},
+  {id:'dashboard',  cn:'驾驶舱',     en:'Dashboard'},
+  {id:'rooms',      cn:'房态管理',   en:'Rooms'},
+  {id:'frontdesk',  cn:'前厅管理',   en:'Front Office'},
+  {id:'fnb',        cn:'餐厅管理',   en:'F&B Outlet'},
+  {id:'housekeeping',cn:'客房部',    en:'Housekeeping'},
+  {id:'guest',      cn:'宾客关系',   en:'Guest CRM'},
+  {g:'保障 Support'},
+  {id:'procurement',cn:'采购管理',   en:'Procurement'},
+  {id:'inventory',  cn:'库存物资',   en:'Inventory'},
+  {id:'maintenance',cn:'工程维护',   en:'Maintenance'},
+  {id:'staff',      cn:'员工排班',   en:'Staff & Roster'},
+  {g:'管理 Manage'},
+  {id:'approvals',  cn:'审批中心',   en:'Approvals'},
+  {id:'finance',    cn:'财务台账',   en:'Finance Ledger'},
+  {id:'tasks',      cn:'待办事项',   en:'Tasks'},
+  {id:'reports',    cn:'经营报表',   en:'Reports'},
+  {id:'contacts',   cn:'团队通讯录', en:'Contacts'},
 ];
 
+/* ================= 示例数据 ================= */
 const ROOMS = [
   {no:'GT-01', type:'花园双床 Garden Twin', status:'occupied',  guest:'Mr. & Mrs. Lee', note:'海景侧院'},
   {no:'GT-02', type:'花园双床 Garden Twin', status:'available', guest:'—', note:''},
@@ -197,13 +215,90 @@ const ROOMS = [
   {no:'RV-04', type:'房车营位 Glamping Unit', status:'cleaning',  guest:'—', note:'布草更换'},
   {no:'RV-05', type:'房车营位 Glamping Unit', status:'occupied', guest:'D. Mendes', note:''},
 ];
-
 const ROOM_STATUS = {
   occupied:    {label:'已住 Occupied',   cls:'t-occupied'},
   available:   {label:'空闲 Available', cls:'t-available'},
   cleaning:    {label:'清洁中 Cleaning', cls:'t-cleaning'},
   maintenance: {label:'维修 Maintenance',cls:'t-maintenance'},
 };
+
+const FRONT = [
+  {id:'FD-01', guest:'Mr. & Mrs. Lee',  room:'GT-01', plan:'stay',      vip:false, source:'Online',  time:'已入住', note:'延住一晚'},
+  {id:'FD-02', guest:'Chen Party (4)',  room:'GT-05', plan:'stay',      vip:false, source:'Group',   time:'已入住', note:'儿童加床'},
+  {id:'FD-03', guest:'Maria Santos',    room:'SV-01', plan:'stay',      vip:true,  source:'OTA',     time:'已入住', note:'生日布置'},
+  {id:'FD-04', guest:'K. Tanaka',       room:'SV-04', plan:'departure', vip:false, source:'OTA',     time:'11:00 退房', note:''},
+  {id:'FD-05', guest:'Honeymoon Suite', room:'PS-01', plan:'stay',      vip:true,  source:'Direct',  time:'已入住', note:'花瓣浴'},
+  {id:'FD-06', guest:'Wang Family',     room:'PS-03', plan:'arrival',   vip:false, source:'Online',  time:'15:30 到店', note:'两大一小'},
+  {id:'FD-07', guest:'Bike Tour Group', room:'RV-02', plan:'arrival',   vip:false, source:'Group',   time:'16:00 到店', note:'8 人骑行团'},
+  {id:'FD-08', guest:'D. Mendes',       room:'RV-05', plan:'departure', vip:false, source:'Walk-in', time:'10:30 退房', note:''},
+];
+const FRONT_PLAN = {arrival:{label:'今日到店 Arrival',cls:'t-available'}, departure:{label:'今日退房 Departure',cls:'t-cleaning'}, stay:{label:'在住 In-house',cls:'t-occupied'}};
+
+const FNB = [
+  {id:'FB-01', table:'主餐厅 · 05', outlet:'主餐厅 Main', party:4, items:'早餐自助 ×4', time:'07:40', status:'paid',    amount:86.00},
+  {id:'FB-02', table:'泳池吧 · 02', outlet:'泳池吧 Pool Bar', party:2, items:'热带鸡尾酒 ×2 · 小食拼盘', time:'12:15', status:'served', amount:54.50},
+  {id:'FB-03', table:'客房送餐 · SV-01', outlet:'客房送餐 IRD', party:1, items:'欧陆早餐 · 咖啡', time:'08:05', status:'served', amount:22.00},
+  {id:'FB-04', table:'主餐厅 · 12', outlet:'主餐厅 Main', party:6, items:'晚餐套餐 ×6 · 酒水', time:'19:00', status:'pending', amount:168.00},
+  {id:'FB-05', table:'泳池吧 · 07', outlet:'泳池吧 Pool Bar', party:3, items:'冰沙 ×3 · 沙拉', time:'13:40', status:'pending', amount:39.00},
+  {id:'FB-06', table:'主餐厅 · 08', outlet:'主餐厅 Main', party:2, items:'蜜月烛光晚餐', time:'20:30', status:'pending', amount:120.00},
+];
+const FNB_STATUS = {pending:{label:'待上餐 Pending',cls:'t-pending'}, served:{label:'已上餐 Served',cls:'t-occupied'}, paid:{label:'已结账 Paid',cls:'t-approved'}};
+
+const HOUSEKEEPING = [
+  {room:'GT-03', type:'花园双床', attendant:'Maria S.', status:'clean',   priority:'high', note:'退房急清，优先排房'},
+  {room:'SV-08', type:'海景大床', attendant:'Beatriz L.', status:'clean', priority:'mid',  note:''},
+  {room:'RV-04', type:'房车营位', attendant:'Maria S.', status:'restock', priority:'mid',  note:'布草与迷你吧补充'},
+  {room:'GT-02', type:'花园双床', attendant:'Beatriz L.', status:'inspect',priority:'low', note:'待主管复查'},
+  {room:'PS-02', type:'泳池套房', attendant:'Maria S.', status:'dirty',   priority:'high', note:'预排明日蜜月房'},
+  {room:'SV-02', type:'海景大床', attendant:'Beatriz L.', status:'inspect',priority:'low',  note:''},
+];
+const HK_STATUS = {clean:{label:'清洁中 Cleaning',cls:'t-cleaning'}, inspect:{label:'待检查 Inspect',cls:'t-occupied'}, restock:{label:'补物资 Restock',cls:'t-vip'}, dirty:{label:'待清洁 Dirty',cls:'t-maintenance'}};
+const LOST_FOUND = [
+  {item:'白色泳衣 1 件', room:'RV-02', date:'12.13', status:'待认领'},
+  {item:'充电数据线 Type-C', room:'SV-04', date:'12.12', status:'已归还'},
+];
+
+const GUESTS = [
+  {name:'Maria Santos', room:'SV-01', level:'VIP', preference:'低敏枕头 · 无花生 · 早餐加奶', stay:'3 晚', contact:'+670 7xx 1021', feedback:'生日布置满意', status:'happy'},
+  {name:'Honeymoon Suite', room:'PS-01', level:'VIP', preference:'花瓣浴 · 香槟 · 日落餐位', stay:'5 晚', contact:'—', feedback:'—', status:'happy'},
+  {name:'Wang Family', room:'PS-03', level:'Returning', preference:'婴儿床 · 儿童餐具', stay:'4 晚', contact:'+670 7xx 1033', feedback:'—', status:'note'},
+  {name:'Bike Tour Group', room:'RV-02', level:'New', preference:'早出 · 打包早餐', stay:'2 晚', contact:'领队 Tiago', feedback:'希望增加洗衣服务', status:'note'},
+  {name:'D. Mendes', room:'RV-05', level:'New', preference:'—', stay:'1 晚', contact:'+670 7xx 1055', feedback:'Wi-Fi 信号偏弱', status:'complaint'},
+];
+const GUEST_LEVEL = {VIP:{label:'VIP',cls:'t-vip'}, Returning:{label:'回头客',cls:'t-available'}, New:{label:'新客',cls:'t-low'}};
+const GUEST_STATUS = {happy:{label:'满意',cls:'t-approved'}, note:{label:'备注',cls:'t-pending'}, complaint:{label:'投诉跟进',cls:'t-rejected'}};
+
+const PROCUREMENT = [
+  {id:'PR-01', item:'客房备品与品牌物料首批', supplier:'本地供应商 A', qty:'1 批', est:4878.00, currency:'USDT', status:'ordered', applicant:'韩晓东', date:'12.10', note:'LOGO 定制，含浴巾/浴袍/洗护'},
+  {id:'PR-02', item:'二手办公电脑 ×4', supplier:'二手设备商', qty:'4 台', est:2993.00, currency:'USDT', status:'received', applicant:'韩晓东', date:'12.09', note:'前台与财务用机'},
+  {id:'PR-03', item:'厨房不锈钢厨具套装', supplier:'餐饮设备商', qty:'1 套', est:3200.00, currency:'USD', status:'pending', applicant:'Carlos T.', date:'12.15', note:'待比价后下单'},
+  {id:'PR-04', item:'床品布草（50 间配置）', supplier:'纺织供应商', qty:'100 套', est:5600.00, currency:'USD', status:'pending', applicant:'Maria S.', date:'12.15', note:'含备用换洗量'},
+];
+const PROC_STATUS = {pending:{label:'待下单 Pending',cls:'t-pending'}, ordered:{label:'已下单 Ordered',cls:'t-occupied'}, received:{label:'已入库 Received',cls:'t-approved'}};
+const SUPPLIERS = [
+  {name:'本地供应商 A', category:'备品物料', contact:'+670 7xx 2001', status:'合作中'},
+  {name:'二手设备商', category:'办公设备', contact:'+670 7xx 2002', status:'合作中'},
+  {name:'餐饮设备商', category:'厨房设备', contact:'—', status:'比价中'},
+  {name:'纺织供应商', category:'布草床品', contact:'—', status:'待联系'},
+];
+
+const INVENTORY = [
+  {category:'客房备品', item:'洗发水 30ml', onHand:120, unit:'瓶', reorder:60, status:'ok', note:''},
+  {category:'客房备品', item:'浴巾', onHand:38, unit:'条', reorder:50, status:'low', note:'低于补货线'},
+  {category:'布草', item:'床单（大床）', onHand:86, unit:'条', reorder:60, status:'ok', note:''},
+  {category:'餐饮', item:'咖啡豆', onHand:14, unit:'kg', reorder:10, status:'ok', note:''},
+  {category:'餐饮', item:'食用油', onHand:6, unit:'桶', reorder:8, status:'low', note:'下周采购'},
+  {category:'工程', item:'灯泡 / 灯管', onHand:22, unit:'只', reorder:15, status:'ok', note:''},
+];
+const INV_STATUS = {ok:{label:'充足 Ok',cls:'t-available'}, low:{label:'偏低 Low',cls:'t-maintenance'}};
+
+const MAINTENANCE = [
+  {id:'WO-01', area:'SV-06', issue:'空调不制冷，需检修', tech:'Tiago X.', priority:'high', status:'progress', opened:'12.14'},
+  {id:'WO-02', area:'RV-05', issue:'门锁把手松动', tech:'Tiago X.', priority:'mid', status:'open', opened:'12.15'},
+  {id:'WO-03', area:'泳池吧', issue:'冷柜温度偏高', tech:'待派工', priority:'high', status:'open', opened:'12.15'},
+  {id:'WO-04', area:'GT-03', issue:'花洒出水弱', tech:'Tiago X.', priority:'low', status:'done', opened:'12.12'},
+];
+const WO_STATUS = {open:{label:'待处理 Open',cls:'t-maintenance'}, progress:{label:'处理中 In Progress',cls:'t-pending'}, done:{label:'已完成 Done',cls:'t-approved'}};
 
 const STAFF = [
   {name:'左帅 Zuo Shuai',   role:'运营总监 Operations Director', shift:'常白 Day',     contact:'+670 7xx 0001', status:'在岗 On Duty'},
@@ -218,12 +313,14 @@ const STAFF = [
 
 const STATE = {
   approvals: [
-    {id:'AP-01', type:'采购 Purchase', title:'定制 LOGO 备品订金', reason:'客房备品与品牌物料首批订金', applicant:'韩晓东', amount:4878.00, status:'pending'},
-    {id:'AP-02', type:'采购 Purchase', title:'二手办公电脑采购', reason:'办公室前台与财务用机', applicant:'韩晓东', amount:2993.00, status:'approved'},
-    {id:'AP-03', type:'预支 Advance', title:'预支工资 Salary Advance', reason:'员工个人预支', applicant:'何志文', amount:300.00, status:'pending'},
-    {id:'AP-04', type:'报销 Reimbursement', title:'团建餐费 Team Dinner', reason:'筹备团队聚餐', applicant:'韩晓东', amount:169.26, status:'approved'},
-    {id:'AP-05', type:'备用金 Petty Cash', title:'备用金申请 Petty Cash Advance', reason:'日常零星支出周转', applicant:'韩晓东', amount:800.00, status:'pending'},
-    {id:'AP-06', type:'报销 Reimbursement', title:'香港流量卡 HK Data SIM', reason:'国内采购人员通讯费用', applicant:'韩晓东', amount:48.90, status:'rejected'},
+    {id:'AP-01', type:'采购 Purchase', title:'定制 LOGO 备品订金', reason:'客房备品与品牌物料首批订金', applicant:'韩晓东', amount:4878.00, currency:'USDT', status:'pending'},
+    {id:'AP-02', type:'采购 Purchase', title:'二手办公电脑采购', reason:'办公室前台与财务用机', applicant:'韩晓东', amount:2993.00, currency:'USDT', status:'approved'},
+    {id:'AP-03', type:'预支 Advance', title:'预支工资 Salary Advance', reason:'员工个人预支', applicant:'何志文', amount:300.00, currency:'USDT', status:'pending'},
+    {id:'AP-04', type:'报销 Reimbursement', title:'团建餐费 Team Dinner', reason:'筹备团队聚餐', applicant:'韩晓东', amount:169.26, currency:'USDT', status:'approved'},
+    {id:'AP-05', type:'备用金 Petty Cash', title:'备用金申请 Petty Cash Advance', reason:'日常零星支出周转', applicant:'韩晓东', amount:800.00, currency:'USDT', status:'pending'},
+    {id:'AP-06', type:'请假 Leave', title:'年假申请 Annual Leave', reason:'12.20–12.22 个人事务', applicant:'Ana R.', amount:0, currency:'—', status:'pending'},
+    {id:'AP-07', type:'加班 OT', title:'开业筹备周末加班', reason:'软装进场配合', applicant:'Maria S.', amount:0, currency:'—', status:'approved'},
+    {id:'AP-08', type:'报销 Reimbursement', title:'香港流量卡 HK Data SIM', reason:'国内采购人员通讯费用', applicant:'韩晓东', amount:48.90, currency:'USDT', status:'rejected'},
   ],
   tasks: [
     {id:'T-01', title:'确认一期 50 间客房软装清单', en:'Confirm furnishing list for 50 rooms', assignee:'韩晓东', due:'12.16', priority:'high', done:false},
@@ -235,23 +332,28 @@ const STATE = {
   ],
 };
 
+/* 财务台账：类型 / 币种 / 凭证 / 特殊说明 */
 const LEDGER = [
-  {date:'12.04', desc:'韩晓东备用金', en:'Petty cash advance — Han',   category:'备用金',   outflow:644.32},
-  {date:'12.06', desc:'团建餐费',     en:'Team dinner',                  category:'餐饮',     outflow:169.26},
-  {date:'12.08', desc:'备用金支出',   en:'Petty cash expenditure',       category:'备用金',   outflow:381.09},
-  {date:'12.09', desc:'二手办公电脑采购', en:'Used office computer',       category:'采购',     outflow:2993.00},
-  {date:'12.10', desc:'定制 LOGO 备品订金', en:'Custom LOGO deposit',      category:'采购',     outflow:4878.00},
-  {date:'12.10', desc:'香港流量卡',   en:'HK data SIM',                  category:'通讯',     outflow:48.90},
-  {date:'12.12', desc:'何志文预支工资', en:'Salary advance — He',        category:'预支',     outflow:300.00},
-  {date:'12.12', desc:'韩晓东备用金', en:'Petty cash advance — Han',    category:'备用金',   outflow:800.00},
+  {date:'12.04', desc:'韩晓东备用金', en:'Petty cash advance — Han', category:'备用金', type:'备用金', currency:'USDT', amount:644.32, voucher:'attached', note:'周转用，后续凭票核销'},
+  {date:'12.06', desc:'团建餐费', en:'Team dinner', category:'餐饮', type:'报销', currency:'USDT', amount:169.26, voucher:'attached', note:'8 人聚餐，发票已附'},
+  {date:'12.08', desc:'备用金支出', en:'Petty cash expenditure', category:'备用金', type:'支出', currency:'USDT', amount:381.09, voucher:'pending', note:'零星采购，票据待补'},
+  {date:'12.09', desc:'二手办公电脑采购', en:'Used office computer', category:'采购', type:'支出', currency:'USDT', amount:2993.00, voucher:'attached', note:'4 台，含保修单'},
+  {date:'12.10', desc:'定制 LOGO 备品订金', en:'Custom LOGO deposit', category:'采购', type:'支出', currency:'USDT', amount:4878.00, voucher:'attached', note:'定金 50%，尾款到货后付'},
+  {date:'12.10', desc:'香港流量卡', en:'HK data SIM', category:'通讯', type:'报销', currency:'USDT', amount:48.90, voucher:'pending', note:'报销被驳回，待补凭证'},
+  {date:'12.12', desc:'何志文预支工资', en:'Salary advance — He', category:'预支', type:'预支', currency:'USDT', amount:300.00, voucher:'attached', note:'下月工资扣回'},
+  {date:'12.12', desc:'韩晓东备用金', en:'Petty cash advance — Han', category:'备用金', type:'备用金', currency:'USDT', amount:800.00, voucher:'pending', note:'特殊情况：开业前零星支出集中'},
+  {date:'12.13', desc:'客房迷你吧首批补货', en:'Minibar initial stock', category:'餐饮', type:'支出', currency:'USD', amount:210.40, voucher:'attached', note:'按 50 间房配置'},
+];
+const REIMBURSE = [
+  {id:'RB-01', applicant:'韩晓东', purpose:'团建餐费 Team Dinner', amount:169.26, currency:'USDT', voucher:'attached', note:'8 人聚餐', status:'approved'},
+  {id:'RB-02', applicant:'韩晓东', purpose:'香港流量卡 HK Data SIM', amount:48.90, currency:'USDT', voucher:'pending', note:'缺发票，待补充', status:'rejected'},
+  {id:'RB-03', applicant:'Carlos T.', purpose:'餐厅开业食材试采', amount:260.00, currency:'USD', voucher:'pending', note:'待小票与入库单匹配', status:'pending'},
+  {id:'RB-04', applicant:'Maria S.', purpose:'客房清洁工具采购', amount:86.50, currency:'USD', voucher:'attached', note:'', status:'pending'},
 ];
 
-const APPR_STATUS = {
-  pending:  {label:'待审批 Pending',  cls:'t-pending'},
-  approved: {label:'已批准 Approved', cls:'t-approved'},
-  rejected: {label:'已驳回 Rejected', cls:'t-rejected'},
-};
+const APPR_STATUS = {pending:{label:'待审批 Pending',cls:'t-pending'}, approved:{label:'已批准 Approved',cls:'t-approved'}, rejected:{label:'已驳回 Rejected',cls:'t-rejected'}};
 const PRIORITY = {high:{label:'高 High',cls:'t-high'}, mid:{label:'中 Mid',cls:'t-mid'}, low:{label:'低 Low',cls:'t-low'}};
+const LEDGER_TYPE = {'支出':'t-occupied','报销':'t-cleaning','预支':'t-vip','备用金':'t-pending','收入':'t-approved'};
 
 /* ================= 工具 ================= */
 const $ = s => document.querySelector(s);
@@ -261,32 +363,33 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 /* ================= 路由 ================= */
 function route(){
   const h = (location.hash || '#/dashboard').replace('#/','');
-  const id = NAV.find(n => n.id === h) ? h : 'dashboard';
-  const item = NAV.find(n => n.id === id);
-  $('#hCn').textContent = item.cn;
-  $('#hEn').textContent = item.en;
+  const item = NAV.find(n => n.id === h);
+  const id = item ? h : 'dashboard';
+  const cur = NAV.find(n => n.id === id);
+  $('#hCn').textContent = cur.cn;
+  $('#hEn').textContent = cur.en;
   document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.id === id));
   render(id);
 }
 
 function render(id){
   const v = $('#view');
-  if(id==='dashboard') v.innerHTML = viewDashboard();
-  else if(id==='rooms') v.innerHTML = viewRooms();
-  else if(id==='staff') v.innerHTML = viewStaff();
-  else if(id==='approvals') v.innerHTML = viewApprovals();
-  else if(id==='finance') v.innerHTML = viewFinance();
-  else if(id==='tasks') v.innerHTML = viewTasks();
-  else if(id==='contacts') v.innerHTML = viewContacts();
+  const map = {
+    dashboard:viewDashboard, rooms:viewRooms, frontdesk:viewFrontdesk, fnb:viewFnb,
+    housekeeping:viewHousekeeping, guest:viewGuest, procurement:viewProcurement,
+    inventory:viewInventory, maintenance:viewMaintenance, staff:viewStaff,
+    approvals:viewApprovals, finance:viewFinance, tasks:viewTasks, reports:viewReports, contacts:viewContacts
+  };
+  v.innerHTML = (map[id] || viewDashboard)();
   bind(id);
 }
 
-/* ================= 视图 ================= */
+/* ================= 视图：驾驶舱 ================= */
 function viewDashboard(){
   const pending = STATE.approvals.filter(a=>a.status==='pending').length;
   const openTasks = STATE.tasks.filter(t=>!t.done).length;
-  const recentAppr = STATE.approvals.slice(0,4);
-  const openT = STATE.tasks.filter(t=>!t.done).slice(0,4);
+  const openWO = MAINTENANCE.filter(w=>w.status!=='done').length;
+  const lowStock = INVENTORY.filter(i=>i.status==='low').length;
   const occ = [
     {name:'花园双床 Garden Twin', v:12, total:16},
     {name:'海景大床 Sea View',    v:11, total:18},
@@ -301,7 +404,7 @@ function viewDashboard(){
       <div class="card kpi"><div class="num">${pending}</div><div class="label">待审批 Pending Approvals</div><div class="delta muted">需今日处理</div></div>
       <div class="card kpi"><div class="num">${openTasks}</div><div class="label">未完成待办 Open Tasks</div><div class="delta muted">全团队</div></div>
     </div>
-    <div class="grid two-col" style="margin-top:16px">
+    <div class="grid two-col section-gap">
       <div class="card">
         <h3>分房型入住 Occupancy by Type</h3>
         ${occ.map(r=>`
@@ -312,24 +415,34 @@ function viewDashboard(){
           </div>`).join('')}
       </div>
       <div class="card">
-        <h3>最新待审批 Recent Approvals</h3>
-        ${recentAppr.map(a=>`
-          <div class="task">
-            <span class="tag ${APPR_STATUS[a.status].cls}">${APPR_STATUS[a.status].label}</span>
-            <div class="task-main"><div class="t">${esc(a.title)}</div><div class="m">${esc(a.applicant)} · ${fmt(a.amount)} USDT</div></div>
-          </div>`).join('')}
+        <h3>今日提醒 Alerts</h3>
+        <div class="task"><span class="tag t-maintenance">工程</span><div class="task-main"><div class="t">${openWO} 张维修工单待处理</div><div class="m">含 1 间房空调检修</div></div></div>
+        <div class="task"><span class="tag t-cleaning">库存</span><div class="task-main"><div class="t">${lowStock} 项物资低于补货线</div><div class="m">浴巾 · 食用油</div></div></div>
+        <div class="task"><span class="tag t-pending">前厅</span><div class="task-main"><div class="t">2 组客人今日到店</div><div class="m">Wang Family · 骑行团 8 人</div></div></div>
+        <div class="task"><span class="tag t-vip">宾客</span><div class="task-main"><div class="t">1 条 Wi-Fi 投诉待跟进</div><div class="m">RV-05 D. Mendes</div></div></div>
       </div>
     </div>
-    <div class="card" style="margin-top:16px">
-      <h3>优先待办 Priority Tasks</h3>
-      ${openT.map(t=>`
-        <div class="task">
-          <span class="tag ${PRIORITY[t.priority].cls}">${PRIORITY[t.priority].label}</span>
-          <div class="task-main"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.assignee)} · 截止 ${esc(t.due)}</div></div>
-        </div>`).join('')}
+    <div class="grid two-col section-gap">
+      <div class="card">
+        <h3>最新待审批 Recent Approvals</h3>
+        ${STATE.approvals.slice(0,4).map(a=>`
+          <div class="task">
+            <span class="tag ${APPR_STATUS[a.status].cls}">${APPR_STATUS[a.status].label}</span>
+            <div class="task-main"><div class="t">${esc(a.title)}</div><div class="m">${esc(a.applicant)}${a.amount?` · ${fmt(a.amount)} ${esc(a.currency)}`:''}</div></div>
+          </div>`).join('')}
+      </div>
+      <div class="card">
+        <h3>优先待办 Priority Tasks</h3>
+        ${STATE.tasks.filter(t=>!t.done).slice(0,4).map(t=>`
+          <div class="task">
+            <span class="tag ${PRIORITY[t.priority].cls}">${PRIORITY[t.priority].label}</span>
+            <div class="task-main"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.assignee)} · 截止 ${esc(t.due)}</div></div>
+          </div>`).join('')}
+      </div>
     </div>`;
 }
 
+/* ================= 视图：房态 ================= */
 let roomFilter = 'all';
 function viewRooms(){
   const rows = ROOMS.filter(r=> roomFilter==='all' || r.status===roomFilter);
@@ -339,7 +452,7 @@ function viewRooms(){
     <div class="filters">
       ${chips.map(([k,l])=>`<button class="chip ${roomFilter===k?'active':''}" data-filter="${k}">${l}</button>`).join('')}
     </div>
-    <div class="card">
+    <div class="card"><div class="table-wrap">
       <table>
         <thead><tr><th>房号 Room</th><th>房型 Type</th><th>状态 Status</th><th>在住客人 Guest</th><th>备注 Note</th></tr></thead>
         <tbody>
@@ -353,13 +466,242 @@ function viewRooms(){
             </tr>`).join('')}
         </tbody>
       </table>
+    </div></div>`;
+}
+
+/* ================= 视图：前厅 ================= */
+let frontFilter = 'all';
+function viewFrontdesk(){
+  const rows = FRONT.filter(r=> frontFilter==='all' || r.plan===frontFilter);
+  const arrivals = FRONT.filter(r=>r.plan==='arrival').length;
+  const departures = FRONT.filter(r=>r.plan==='departure').length;
+  const chips = [['all','全部 All'],['arrival','到店'],['departure','退房'],['stay','在住']];
+  return `
+    <div class="view-head"><h2>前厅管理</h2><p>Front Office · 当日到店 / 退房 / 在住客人与接待备注</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">${FRONT.length}</div><div class="label">在住及当日客数 Guests</div></div>
+      <div class="card kpi"><div class="num">${arrivals}</div><div class="label">今日到店 Arrivals</div></div>
+      <div class="card kpi"><div class="num">${departures}</div><div class="label">今日退房 Departures</div></div>
+      <div class="card kpi"><div class="num">${FRONT.filter(g=>g.vip).length}</div><div class="label">VIP 客人</div></div>
+    </div>
+    <div class="filters section-gap">
+      ${chips.map(([k,l])=>`<button class="chip ${frontFilter===k?'active':''}" data-filter="${k}">${l}</button>`).join('')}
+    </div>
+    <div class="card"><div class="table-wrap">
+      <table>
+        <thead><tr><th>客人 Guest</th><th>房号 Room</th><th>类型 Plan</th><th>来源 Source</th><th>时间 Time</th><th>备注 Note</th></tr></thead>
+        <tbody>
+          ${rows.map(r=>`
+            <tr>
+              <td><div class="serif">${esc(r.guest)}</div>${r.vip?'<span class="tag t-vip">VIP</span>':''}</td>
+              <td class="serif">${r.room}</td>
+              <td><span class="tag ${FRONT_PLAN[r.plan].cls}">${FRONT_PLAN[r.plan].label}</span></td>
+              <td class="muted">${esc(r.source)}</td>
+              <td class="muted">${esc(r.time)}</td>
+              <td class="muted">${esc(r.note)||'—'}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>`;
+}
+
+/* ================= 视图：餐厅 ================= */
+let fnbFilter = 'all';
+function viewFnb(){
+  const rows = FNB.filter(r=> fnbFilter==='all' || r.status===fnbFilter);
+  const covers = FNB.reduce((s,r)=>s+r.party,0);
+  const revenue = FNB.filter(r=>r.status!=='pending').reduce((s,r)=>s+r.amount,0);
+  const pending = FNB.filter(r=>r.status==='pending').length;
+  const chips = [['all','全部 All'],['pending','待上餐'],['served','已上餐'],['paid','已结账']];
+  return `
+    <div class="view-head"><h2>餐厅管理</h2><p>F&B Outlet · 主餐厅 / 泳池吧 / 客房送餐</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">${covers}</div><div class="label">今日用餐人数 Covers</div></div>
+      <div class="card kpi"><div class="num">$${fmt(revenue)}</div><div class="label">已结餐费 Settled (USD)</div></div>
+      <div class="card kpi"><div class="num">${pending}</div><div class="label">待处理订单 Pending</div></div>
+      <div class="card kpi"><div class="num">3</div><div class="label">营业点位 Outlets</div></div>
+    </div>
+    <div class="filters section-gap">
+      ${chips.map(([k,l])=>`<button class="chip ${fnbFilter===k?'active':''}" data-filter="${k}">${l}</button>`).join('')}
+    </div>
+    <div class="card"><div class="table-wrap">
+      <table>
+        <thead><tr><th>台位 Table</th><th>点位 Outlet</th><th>人数</th><th>点单 Items</th><th>时间</th><th>状态</th><th class="right">金额 USD</th></tr></thead>
+        <tbody>
+          ${rows.map(r=>`
+            <tr>
+              <td class="serif">${esc(r.table)}</td>
+              <td>${esc(r.outlet)}</td>
+              <td>${r.party}</td>
+              <td>${esc(r.items)}</td>
+              <td class="muted">${esc(r.time)}</td>
+              <td><span class="tag ${FNB_STATUS[r.status].cls}">${FNB_STATUS[r.status].label}</span></td>
+              <td class="right serif">${fmt(r.amount)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>`;
+}
+
+/* ================= 视图：客房部 ================= */
+let hkFilter = 'all';
+function viewHousekeeping(){
+  const rows = HOUSEKEEPING.filter(r=> hkFilter==='all' || r.status===hkFilter);
+  const chips = [['all','全部 All'],['clean','清洁中'],['inspect','待检查'],['restock','补物资'],['dirty','待清洁']];
+  return `
+    <div class="view-head"><h2>客房部</h2><p>Housekeeping · 清洁任务 / 复查 / 迷你吧与布草补充 / 失物招领</p></div>
+    <div class="filters">
+      ${chips.map(([k,l])=>`<button class="chip ${hkFilter===k?'active':''}" data-filter="${k}">${l}</button>`).join('')}
+    </div>
+    <div class="card"><div class="table-wrap">
+      <table>
+        <thead><tr><th>房号 Room</th><th>房型 Type</th><th>负责人 Attendant</th><th>状态 Status</th><th>优先级</th><th>备注 Note</th></tr></thead>
+        <tbody>
+          ${rows.map(r=>`
+            <tr>
+              <td class="serif">${r.room}</td>
+              <td>${esc(r.type)}</td>
+              <td>${esc(r.attendant)}</td>
+              <td><span class="tag ${HK_STATUS[r.status].cls}">${HK_STATUS[r.status].label}</span></td>
+              <td><span class="tag ${PRIORITY[r.priority].cls}">${PRIORITY[r.priority].label}</span></td>
+              <td class="muted">${esc(r.note)||'—'}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>
+    <div class="card section-gap">
+      <h3>失物招领 Lost &amp; Found</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>物品 Item</th><th>房号 Room</th><th>日期 Date</th><th>状态 Status</th></tr></thead>
+        <tbody>
+          ${LOST_FOUND.map(l=>`<tr><td>${esc(l.item)}</td><td class="serif">${l.room}</td><td class="muted">${l.date}</td><td><span class="tag ${l.status==='已归还'?'t-approved':'t-pending'}">${l.status}</span></td></tr>`).join('')}
+        </tbody>
+      </table></div>
     </div>`;
 }
 
+/* ================= 视图：宾客关系 ================= */
+function viewGuest(){
+  return `
+    <div class="view-head"><h2>宾客关系</h2><p>Guest CRM · 客史档案 / 偏好 / 反馈与投诉跟进</p></div>
+    <div class="card"><div class="table-wrap">
+      <table>
+        <thead><tr><th>客人 Guest</th><th>房号</th><th>等级 Level</th><th>偏好 Preferences</th><th>住期</th><th>联系方式</th><th>反馈 Feedback</th><th>状态</th></tr></thead>
+        <tbody>
+          ${GUESTS.map(g=>`
+            <tr>
+              <td class="serif">${esc(g.name)}</td>
+              <td class="serif">${g.room}</td>
+              <td><span class="tag ${GUEST_LEVEL[g.level].cls}">${GUEST_LEVEL[g.level].label}</span></td>
+              <td>${esc(g.preference)}</td>
+              <td class="muted">${esc(g.stay)}</td>
+              <td class="muted">${esc(g.contact)}</td>
+              <td class="muted">${esc(g.feedback)||'—'}</td>
+              <td><span class="tag ${GUEST_STATUS[g.status].cls}">${GUEST_STATUS[g.status].label}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>`;
+}
+
+/* ================= 视图：采购 ================= */
+function viewProcurement(){
+  return `
+    <div class="view-head"><h2>采购管理</h2><p>Procurement · 采购申请 / 下单 / 入库与供应商名录</p></div>
+    <div class="card"><div class="table-wrap">
+      <table>
+        <thead><tr><th>单号</th><th>采购项 Item</th><th>供应商 Supplier</th><th>数量</th><th class="right">预估金额</th><th>状态</th><th>申请人 / 日期</th><th>备注</th></tr></thead>
+        <tbody>
+          ${PROCUREMENT.map(p=>`
+            <tr>
+              <td class="serif">${p.id}</td>
+              <td>${esc(p.item)}</td>
+              <td>${esc(p.supplier)}</td>
+              <td>${esc(p.qty)}</td>
+              <td class="right serif">${fmt(p.est)} ${esc(p.currency)}</td>
+              <td><span class="tag ${PROC_STATUS[p.status].cls}">${PROC_STATUS[p.status].label}</span></td>
+              <td class="muted">${esc(p.applicant)} · ${p.date}</td>
+              <td class="muted">${esc(p.note)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>
+    <div class="card section-gap">
+      <h3>供应商名录 Suppliers</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>供应商 Name</th><th>类别 Category</th><th>联系方式 Contact</th><th>状态</th></tr></thead>
+        <tbody>
+          ${SUPPLIERS.map(s=>`<tr><td class="serif">${esc(s.name)}</td><td>${esc(s.category)}</td><td class="muted">${esc(s.contact)}</td><td><span class="tag t-pending">${esc(s.status)}</span></td></tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+/* ================= 视图：库存 ================= */
+function viewInventory(){
+  const low = INVENTORY.filter(i=>i.status==='low').length;
+  return `
+    <div class="view-head"><h2>库存物资</h2><p>Inventory · 客房 / 餐饮 / 工程物资与补货预警</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">${INVENTORY.length}</div><div class="label">物资品类 Items</div></div>
+      <div class="card kpi"><div class="num">${low}</div><div class="label">偏低待补货 Low Stock</div></div>
+      <div class="card kpi"><div class="num">3</div><div class="label">物资分类 Categories</div></div>
+      <div class="card kpi"><div class="num">—</div><div class="label">入库 / 出库流水</div></div>
+    </div>
+    <div class="card section-gap"><div class="table-wrap">
+      <table>
+        <thead><tr><th>分类 Category</th><th>物资 Item</th><th class="right">库存 On Hand</th><th>单位</th><th class="right">补货线 Reorder</th><th>状态</th><th>备注</th></tr></thead>
+        <tbody>
+          ${INVENTORY.map(i=>`
+            <tr>
+              <td>${esc(i.category)}</td>
+              <td>${esc(i.item)}</td>
+              <td class="right serif">${i.onHand}</td>
+              <td class="muted">${esc(i.unit)}</td>
+              <td class="right serif">${i.reorder}</td>
+              <td><span class="tag ${INV_STATUS[i.status].cls}">${INV_STATUS[i.status].label}</span></td>
+              <td class="muted">${esc(i.note)||'—'}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>`;
+}
+
+/* ================= 视图：工程维护 ================= */
+function viewMaintenance(){
+  const open = MAINTENANCE.filter(w=>w.status!=='done').length;
+  return `
+    <div class="view-head"><h2>工程维护</h2><p>Maintenance · 维修工单派工 / 进度 / 完工闭环</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">${MAINTENANCE.length}</div><div class="label">工单总数 Tickets</div></div>
+      <div class="card kpi"><div class="num">${open}</div><div class="label">未关闭 Open</div></div>
+      <div class="card kpi"><div class="num">${MAINTENANCE.filter(w=>w.priority==='high').length}</div><div class="label">高优先级 High</div></div>
+      <div class="card kpi"><div class="num">Tiago X.</div><div class="label">当班技师</div></div>
+    </div>
+    <div class="card section-gap"><div class="table-wrap">
+      <table>
+        <thead><tr><th>工单号</th><th>位置 Area</th><th>问题 Issue</th><th>技师 Tech</th><th>优先级</th><th>状态</th><th>开立日期</th></tr></thead>
+        <tbody>
+          ${MAINTENANCE.map(w=>`
+            <tr>
+              <td class="serif">${w.id}</td>
+              <td class="serif">${esc(w.area)}</td>
+              <td>${esc(w.issue)}</td>
+              <td>${esc(w.tech)}</td>
+              <td><span class="tag ${PRIORITY[w.priority].cls}">${PRIORITY[w.priority].label}</span></td>
+              <td><span class="tag ${WO_STATUS[w.status].cls}">${WO_STATUS[w.status].label}</span></td>
+              <td class="muted">${w.opened}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>`;
+}
+
+/* ================= 视图：员工排班 ================= */
 function viewStaff(){
   return `
-    <div class="view-head"><h2>员工排班</h2><p>Staff &amp; Roster · 筹备团队 8 人</p></div>
-    <div class="card">
+    <div class="view-head"><h2>员工排班</h2><p>Staff &amp; Roster · 筹备团队 8 人，班次与在岗状态</p></div>
+    <div class="card"><div class="table-wrap">
       <table>
         <thead><tr><th>姓名 Name</th><th>职位 Role</th><th>班次 Shift</th><th>联系方式 Contact</th><th>状态 Status</th></tr></thead>
         <tbody>
@@ -373,12 +715,13 @@ function viewStaff(){
             </tr>`).join('')}
         </tbody>
       </table>
-    </div>`;
+    </div></div>`;
 }
 
+/* ================= 视图：审批中心 ================= */
 function viewApprovals(){
   return `
-    <div class="view-head"><h2>审批中心</h2><p>Approval Center · 批准 / 驳回仅更新本页演示状态，不产生真实流程</p></div>
+    <div class="view-head"><h2>审批中心</h2><p>Approval Center · 采购 / 报销 / 预支 / 备用金 / 请假 / 加班，批准驳回仅更新演示状态</p></div>
     <div class="appr">
       ${STATE.approvals.map(a=>`
         <div class="appr-item">
@@ -387,7 +730,7 @@ function viewApprovals(){
               <div class="appr-title">${esc(a.title)} <span class="muted">· ${esc(a.type)}</span></div>
               <div class="appr-meta">申请人 ${esc(a.applicant)} · ${esc(a.reason)}</div>
             </div>
-            <div class="appr-amount">${fmt(a.amount)} <span style="font-size:11px;color:var(--muted)">USDT</span></div>
+            <div class="appr-amount">${a.amount?fmt(a.amount):'—'} ${a.amount?`<span style="font-size:11px;color:var(--muted)">${esc(a.currency)}</span>`:''}</div>
           </div>
           <div class="appr-actions">
             <span class="tag ${APPR_STATUS[a.status].cls}">${APPR_STATUS[a.status].label}</span>
@@ -399,34 +742,70 @@ function viewApprovals(){
     </div>`;
 }
 
+/* ================= 视图：财务台账 ================= */
+let finFilter = 'all';
 function viewFinance(){
-  const total = LEDGER.reduce((s,x)=>s+x.outflow,0);
-  const avg = total/LEDGER.length;
-  const max = Math.max(...LEDGER.map(x=>x.outflow));
+  const rows = LEDGER.filter(l=> finFilter==='all' || l.type===finFilter);
+  const outTotal = LEDGER.reduce((s,x)=>s+x.amount,0);
+  const missVoucher = LEDGER.filter(l=>l.voucher==='pending').length;
+  const noteCount = LEDGER.filter(l=>l.note).length;
+  const reimbPending = REIMBURSE.filter(r=>r.status==='pending').length;
+  const chips = [['all','全部 All'],['支出','支出'],['报销','报销'],['预支','预支'],['备用金','备用金']];
   return `
-    <div class="view-head"><h2>财务台账</h2><p>Finance Ledger · USDT 记账示例，合计由页面自动计算</p></div>
+    <div class="view-head"><h2>财务台账</h2><p>Finance Ledger · 多币种示例，合计由页面自动计算；凭证上传与特殊说明为原型占位</p></div>
     <div class="grid kpis">
-      <div class="card kpi"><div class="num">${fmt(total)}</div><div class="label">支出合计 Total Outflow (USDT)</div></div>
-      <div class="card kpi"><div class="num">${LEDGER.length}</div><div class="label">记录笔数 Entries</div></div>
-      <div class="card kpi"><div class="num">${fmt(avg)}</div><div class="label">单笔平均 Average</div></div>
-      <div class="card kpi"><div class="num">${fmt(max)}</div><div class="label">最大单笔 Max Single</div></div>
+      <div class="card kpi"><div class="num">${fmt(outTotal)}</div><div class="label">支出合计 Total（混合币种）</div></div>
+      <div class="card kpi"><div class="num">${REIMBURSE.length}</div><div class="label">报销单数 Reimbursements</div></div>
+      <div class="card kpi"><div class="num">${reimbPending}</div><div class="label">报销在审 Pending Reimb.</div></div>
+      <div class="card kpi"><div class="num">${missVoucher}</div><div class="label">凭证待补 Missing Voucher</div></div>
     </div>
-    <div class="card" style="margin-top:16px">
+
+    <div class="filters section-gap">
+      ${chips.map(([k,l])=>`<button class="chip ${finFilter===k?'active':''}" data-filter="${k}">${l}</button>`).join('')}
+    </div>
+    <div class="card"><div class="table-wrap">
       <table>
-        <thead><tr><th>日期 Date</th><th>摘要 Description</th><th>分类 Category</th><th class="right">支出 Outflow (USDT)</th></tr></thead>
+        <thead><tr><th>日期</th><th>摘要 Description</th><th>分类</th><th>类型</th><th>币种</th><th>凭证 Voucher</th><th>特殊情况说明 Note</th><th class="right">金额</th></tr></thead>
         <tbody>
-          ${LEDGER.map(l=>`
+          ${rows.map(l=>`
             <tr>
               <td class="serif">${l.date}</td>
-              <td><div>${esc(l.desc)}</div><div class="muted" style="font-size:11px">${esc(l.en)}</div></td>
+              <td><div>${esc(l.desc)}</div><div class="note-line">${esc(l.en)}</div></td>
               <td><span class="tag t-cleaning">${esc(l.category)}</span></td>
-              <td class="right serif">${fmt(l.outflow)}</td>
+              <td><span class="tag ${LEDGER_TYPE[l.type]||'t-low'}">${esc(l.type)}</span></td>
+              <td class="muted">${esc(l.currency)}</td>
+              <td><button class="voucher ${l.voucher==='attached'?'attached':''}" data-voucher="${l.date} ${esc(l.desc)}">${l.voucher==='attached'?'📎 已附凭证':'⬆ 上传凭证'}</button></td>
+              <td class="muted">${esc(l.note)||'—'}</td>
+              <td class="right serif">${fmt(l.amount)}</td>
             </tr>`).join('')}
         </tbody>
       </table>
+    </div></div>
+
+    <div class="card section-gap">
+      <h3>报销单明细 Reimbursements（凭证 / 说明）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>单号</th><th>申请人</th><th>事由 Purpose</th><th class="right">金额</th><th>凭证</th><th>特殊说明</th><th>状态</th></tr></thead>
+        <tbody>
+          ${REIMBURSE.map(r=>`
+            <tr>
+              <td class="serif">${r.id}</td>
+              <td>${esc(r.applicant)}</td>
+              <td>${esc(r.purpose)}</td>
+              <td class="right serif">${fmt(r.amount)} ${esc(r.currency)}</td>
+              <td><button class="voucher ${r.voucher==='attached'?'attached':''}" data-voucher="${r.id}">${r.voucher==='attached'?'📎 已附凭证':'⬆ 上传凭证'}</button></td>
+              <td class="muted">${esc(r.note)||'—'}</td>
+              <td><span class="tag ${APPR_STATUS[r.status].cls}">${APPR_STATUS[r.status].label}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+      </div>
+      <p class="note-line" style="margin-top:12px">特殊情况：共 ${noteCount} 笔附说明；真实凭证需接入后端云存储后才能拍照 / 上传并留档。</p>
     </div>`;
 }
 
+/* ================= 视图：待办 ================= */
 function viewTasks(){
   return `
     <div class="view-head"><h2>待办事项</h2><p>Tasks · 勾选仅更新本页演示状态</p></div>
@@ -443,10 +822,62 @@ function viewTasks(){
     </div>`;
 }
 
+/* ================= 视图：报表 ================= */
+function viewReports(){
+  const week = [
+    {d:'周一 Mon', v:52}, {d:'周二 Tue', v:58}, {d:'周三 Wed', v:61},
+    {d:'周四 Thu', v:64}, {d:'周五 Fri', v:70}, {d:'周六 Sat', v:82}, {d:'周日 Sun', v:76},
+  ];
+  const rev = [
+    {name:'客房住宿 Rooms', v:2680}, {name:'餐饮 F&B', v:1120}, {name:'活动体验 Activities', v:480}, {name:'其他 Other', v:180},
+  ];
+  return `
+    <div class="view-head"><h2>经营报表</h2><p>Reports · 入住趋势 / 营收结构 / 审批与工单概览（示例数据）</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">68%</div><div class="label">本月入住率 Occupancy</div></div>
+      <div class="card kpi"><div class="num">$4,460</div><div class="label">今日总营收 Revenue</div></div>
+      <div class="card kpi"><div class="num">$131</div><div class="label">平均房价 ADR</div></div>
+      <div class="card kpi"><div class="num">34</div><div class="label">在住房客 Guests</div></div>
+    </div>
+    <div class="grid two-col section-gap">
+      <div class="card">
+        <h3>本周入住率趋势 Weekly Occupancy</h3>
+        ${week.map(w=>`
+          <div class="bar-row">
+            <span class="name">${esc(w.d)}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${w.v}%"></div></div>
+            <span class="val">${w.v}%</span>
+          </div>`).join('')}
+      </div>
+      <div class="card">
+        <h3>营收结构 Revenue Mix</h3>
+        ${rev.map(r=>`
+          <div class="bar-row">
+            <span class="name">${esc(r.name)}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(r.v/2680*100)}%"></div></div>
+            <span class="val">$${r.v}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="card section-gap">
+      <h3>流程概览 Process Summary</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>模块</th><th>待处理</th><th>进行中</th><th>已完成 / 已结</th></tr></thead>
+        <tbody>
+          <tr><td>审批 Approvals</td><td>${STATE.approvals.filter(a=>a.status==='pending').length}</td><td>—</td><td>${STATE.approvals.filter(a=>a.status!=='pending').length}</td></tr>
+          <tr><td>工单 Maintenance</td><td>${MAINTENANCE.filter(w=>w.status==='open').length}</td><td>${MAINTENANCE.filter(w=>w.status==='progress').length}</td><td>${MAINTENANCE.filter(w=>w.status==='done').length}</td></tr>
+          <tr><td>餐厅订单 F&B</td><td>${FNB.filter(f=>f.status==='pending').length}</td><td>${FNB.filter(f=>f.status==='served').length}</td><td>${FNB.filter(f=>f.status==='paid').length}</td></tr>
+          <tr><td>待办 Tasks</td><td>${STATE.tasks.filter(t=>!t.done).length}</td><td>—</td><td>${STATE.tasks.filter(t=>t.done).length}</td></tr>
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+/* ================= 视图：通讯录 ================= */
 function viewContacts(){
   return `
     <div class="view-head"><h2>团队通讯录</h2><p>Team Directory · 联系方式为示例占位</p></div>
-    <div class="card">
+    <div class="card"><div class="table-wrap">
       <table>
         <thead><tr><th>姓名 Name</th><th>职位 Role</th><th>班次 Shift</th><th>联系方式 Contact</th></tr></thead>
         <tbody>
@@ -459,16 +890,20 @@ function viewContacts(){
             </tr>`).join('')}
         </tbody>
       </table>
-    </div>`;
+    </div></div>`;
 }
 
 /* ================= 事件绑定 ================= */
 function bind(id){
-  // 房态筛选
   document.querySelectorAll('[data-filter]').forEach(btn=>{
-    btn.onclick = ()=>{ roomFilter = btn.dataset.filter; render('rooms'); };
+    btn.onclick = ()=>{
+      if(id==='rooms'){ roomFilter = btn.dataset.filter; render('rooms'); }
+      else if(id==='frontdesk'){ frontFilter = btn.dataset.filter; render('frontdesk'); }
+      else if(id==='fnb'){ fnbFilter = btn.dataset.filter; render('fnb'); }
+      else if(id==='housekeeping'){ hkFilter = btn.dataset.filter; render('housekeeping'); }
+      else if(id==='finance'){ finFilter = btn.dataset.filter; render('finance'); }
+    };
   });
-  // 审批操作
   document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{
     const a = STATE.approvals.find(x=>x.id===b.dataset.approve);
     if(a){ a.status='approved'; render('approvals'); }
@@ -477,20 +912,25 @@ function bind(id){
     const a = STATE.approvals.find(x=>x.id===b.dataset.reject);
     if(a){ a.status='rejected'; render('approvals'); }
   });
-  // 待办勾选
   document.querySelectorAll('[data-task]').forEach(cb=>cb.onchange=()=>{
     const t = STATE.tasks.find(x=>x.id===cb.dataset.task);
     if(t){ t.done = cb.checked; render('tasks'); }
+  });
+  document.querySelectorAll('[data-voucher]').forEach(b=>b.onclick=()=>{
+    alert('原型演示：真实凭证需拍照 / 上传到后端云存储并留档，当前版本仅作入口占位。');
   });
 }
 
 /* ================= 初始化 ================= */
 function initNav(){
-  $('#nav').innerHTML = NAV.map(n=>`
-    <button class="nav-item" data-id="${n.id}" onclick="location.hash='#/${n.id}'">
-      <svg viewBox="0 0 24 24" fill="currentColor" class="nav-dot"><circle cx="12" cy="12" r="2.5"/></svg>
-      <span class="t"><span class="cn">${n.cn}</span><span class="en">${n.en}</span></span>
-    </button>`).join('');
+  $('#nav').innerHTML = NAV.map(n=>{
+    if(n.g) return `<div class="nav-group">${esc(n.g)}</div>`;
+    return `
+      <button class="nav-item" data-id="${n.id}" onclick="location.hash='#/${n.id}'">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="nav-dot"><circle cx="12" cy="12" r="2.5"/></svg>
+        <span class="t"><span class="cn">${n.cn}</span><span class="en">${n.en}</span></span>
+      </button>`;
+  }).join('');
 }
 function initDate(){
   const d = new Date();
