@@ -31,7 +31,7 @@
     display:flex; flex-direction:column; position:sticky; top:0; height:100vh; overflow-y:auto;
   }
   .brand{padding:26px 22px 20px; border-bottom:1px solid var(--line)}
-  .brand .mark{font-family:"Noto Serif SC",Georgia,serif; font-size:22px; letter-spacing:.22em; color:var(--gold-soft)}
+  .brand-logo{width:118px; height:auto; display:block; margin-bottom:10px}
   .brand .sub{font-size:11px; color:var(--muted); letter-spacing:.14em; margin-top:4px}
   nav{padding:10px 12px; display:flex; flex-direction:column; gap:3px}
   .nav-group{font-size:10px; color:var(--muted); letter-spacing:.16em; text-transform:uppercase; padding:14px 12px 6px}
@@ -153,7 +153,7 @@
 <div class="app">
   <aside>
     <div class="brand">
-      <div class="mark serif">SOLIS</div>
+      <img class="brand-logo" src="assets/logo-mark.png" alt="SOLIS GROUP">
       <div class="sub">OECUSSE · TIMOR-LESTE</div>
     </div>
     <nav id="nav"></nav>
@@ -183,6 +183,7 @@ const NAV = [
   {id:'fnb',        cn:'餐厅管理',   en:'F&B Outlet'},
   {id:'housekeeping',cn:'客房部',    en:'Housekeeping'},
   {id:'guest',      cn:'宾客关系',   en:'Guest CRM'},
+  {id:'analysis',   cn:'客户分析',   en:'Guest Analytics'},
   {g:'保障 Support'},
   {id:'procurement',cn:'采购管理',   en:'Procurement'},
   {id:'inventory',  cn:'库存物资',   en:'Inventory'},
@@ -193,6 +194,7 @@ const NAV = [
   {id:'finance',    cn:'财务台账',   en:'Finance Ledger'},
   {id:'tasks',      cn:'待办事项',   en:'Tasks'},
   {id:'reports',    cn:'经营报表',   en:'Reports'},
+  {id:'pr',         cn:'公关部',     en:'PR & Media'},
   {id:'contacts',   cn:'团队通讯录', en:'Contacts'},
 ];
 
@@ -268,6 +270,51 @@ const GUESTS = [
 const GUEST_LEVEL = {VIP:{label:'VIP',cls:'t-vip'}, Returning:{label:'回头客',cls:'t-available'}, New:{label:'新客',cls:'t-low'}};
 const GUEST_STATUS = {happy:{label:'满意',cls:'t-approved'}, note:{label:'备注',cls:'t-pending'}, complaint:{label:'投诉跟进',cls:'t-rejected'}};
 
+/* 客户行为分析 */
+const GUEST_ANALYTICS = [
+  {segment:'VIP 高价值', guests:6, avgStay:4.2, avgSpend:386, channel:'直销 / OTA', repeat:'72%', trend:'up'},
+  {segment:'回头客 Returning', guests:9, avgStay:3.1, avgSpend:214, channel:'OTA / 直客', repeat:'58%', trend:'up'},
+  {segment:'团队客 Group', guests:18, avgStay:2.0, avgSpend:96, channel:'旅行社', repeat:'31%', trend:'mid'},
+  {segment:'新客 New', guests:11, avgStay:1.6, avgSpend:74, channel:'Walk-in / OTA', repeat:'—', trend:'down'},
+];
+const BEHAVIOR = [
+  {name:'Maria Santos', visits:3, avgNight:3.0, fnb:128, preference:'低敏枕头 · 无花生', last:'12.13', risk:'低 Low'},
+  {name:'Wang Family', visits:2, avgNight:4.0, fnb:96, preference:'婴儿床 · 儿童餐具', last:'12.12', risk:'低 Low'},
+  {name:'Bike Tour Group', visits:1, avgNight:2.0, fnb:54, preference:'早出 · 打包早餐', last:'12.11', risk:'中 Mid'},
+  {name:'D. Mendes', visits:1, avgNight:1.0, fnb:22, preference:'Wi-Fi 信号敏感', last:'12.10', risk:'高 High'},
+];
+
+/* 客户维护（回访 / 关怀 / 闭环） */
+const CARE = [
+  {id:'CR-01', guest:'Maria Santos', type:'生日关怀', owner:'Beatriz L.', next:'12.20 电话回访', status:'done', note:'已送生日蛋糕与手写卡'},
+  {id:'CR-02', guest:'Wang Family',  type:'复购邀约', owner:'左帅',       next:'淡季家庭套餐推送', status:'pending', note:'两大一小，偏好安静房'},
+  {id:'CR-03', guest:'D. Mendes',    type:'投诉闭环', owner:'何志文',     next:'确认 Wi-Fi 修复结果', status:'pending', note:'RV-05 信号问题'},
+  {id:'CR-04', guest:'Bike Tour Group', type:'团体回访', owner:'Carlos T.', next:'明年骑行季合作洽谈', status:'pending', note:'8 人骑行团'},
+];
+
+/* 公关部：媒体 / 渠道 / 活动 / 舆情 */
+const PR_NEWS = [
+  {id:'PR-N01', outlet:'本地旅行博主', title:'欧库西海滨度假探店稿件', date:'12.10', status:'已发布', note:'配图 6 张，待二次传播'},
+  {id:'PR-N02', outlet:'行业媒体',     title:'东帝汶新兴度假村专题邀约', date:'12.16', status:'待跟进', note:'需提供品牌资料包'},
+  {id:'PR-N03', outlet:'社媒账号',     title:'篝火晚会短视频素材发布', date:'12.18', status:'筹备中', note:'配合开业预热'},
+];
+const PR_PARTNERS = [
+  {name:'国际 OTA 平台', type:'OTA 在线旅行社', contact:'平台商务对接', status:'合作中'},
+  {name:'本地旅行社',   type:'旅行社',         contact:'+670 7xx 3002', status:'洽谈中'},
+  {name:'游艇 / 活动运营商', type:'体验渠道', contact:'+670 7xx 3003', status:'洽谈中'},
+  {name:'区域航司',     type:'航司渠道',       contact:'—', status:'待联系'},
+];
+const PR_EVENTS = [
+  {name:'开业媒体开放日', date:'01.10', type:'品牌活动', status:'筹备中'},
+  {name:'本地社群篝火之夜', date:'12.20', type:'客情活动', status:'已排期'},
+  {name:'旅行博主踩线团', date:'01.05', type:'渠道推广', status:'洽谈中'},
+];
+const PR_SENTIMENT = [
+  {date:'12.14', source:'OTA 评论', content:'Wi-Fi 信号偏弱，希望改善', level:'待跟进', response:'工程已排单，前台回访确认'},
+  {date:'12.12', source:'现场反馈', content:'早餐选择较少', level:'关注', response:'餐饮主管试采新品中'},
+  {date:'12.10', source:'社媒留言', content:'海景与篝火氛围好评', level:'正面', response:'已截图归档作素材'},
+];
+
 const PROCUREMENT = [
   {id:'PR-01', item:'客房备品与品牌物料首批', supplier:'本地供应商 A', qty:'1 批', est:4878.00, currency:'USDT', status:'ordered', applicant:'韩晓东', date:'12.10', note:'LOGO 定制，含浴巾/浴袍/洗护'},
   {id:'PR-02', item:'二手办公电脑 ×4', supplier:'二手设备商', qty:'4 台', est:2993.00, currency:'USDT', status:'received', applicant:'韩晓东', date:'12.09', note:'前台与财务用机'},
@@ -301,14 +348,14 @@ const MAINTENANCE = [
 const WO_STATUS = {open:{label:'待处理 Open',cls:'t-maintenance'}, progress:{label:'处理中 In Progress',cls:'t-pending'}, done:{label:'已完成 Done',cls:'t-approved'}};
 
 const STAFF = [
-  {name:'左帅 Zuo Shuai',   role:'运营总监 Operations Director', shift:'常白 Day',     contact:'+670 7xx 0001', status:'在岗 On Duty'},
-  {name:'韩晓东 Han Xiaodong', role:'行政采购 Admin & Procurement', shift:'白班 Day', contact:'+670 7xx 0002', status:'在岗 On Duty'},
-  {name:'何志文 He Zhiwen', role:'前台主管 Front Office Supervisor', shift:'轮班 Rotating', contact:'+670 7xx 0003', status:'休息 Off'},
-  {name:'Maria S.',         role:'客房主管 Housekeeping Supervisor', shift:'白班 Day', contact:'+670 7xx 0004', status:'在岗 On Duty'},
-  {name:'Carlos T.',        role:'餐饮主管 F&B Supervisor',   shift:'晚班 Evening', contact:'+670 7xx 0005', status:'在岗 On Duty'},
-  {name:'Ana R.',           role:'前台接待 Front Desk Agent', shift:'轮班 Rotating', contact:'+670 7xx 0006', status:'在岗 On Duty'},
-  {name:'Tiago X.',         role:'工程维护 Maintenance Technician', shift:'白班 Day', contact:'+670 7xx 0007', status:'外勤 Out'},
-  {name:'Beatriz L.',       role:'管家 Guest Experience',    shift:'晚班 Evening', contact:'+670 7xx 0008', status:'在岗 On Duty'},
+  {name:'左帅 Zuo Shuai',   role:'运营总监 Operations Director', nationality:'中国 China', payType:'月薪 Monthly', shift:'常白 Day',     contact:'+670 7xx 0001', status:'在岗 On Duty'},
+  {name:'韩晓东 Han Xiaodong', role:'行政采购 Admin & Procurement', nationality:'中国 China', payType:'月薪 Monthly', shift:'白班 Day', contact:'+670 7xx 0002', status:'在岗 On Duty'},
+  {name:'何志文 He Zhiwen', role:'前台主管 Front Office Supervisor', nationality:'中国 China', payType:'月薪 Monthly', shift:'轮班 Rotating', contact:'+670 7xx 0003', status:'休息 Off'},
+  {name:'Maria S.',         role:'客房主管 Housekeeping Supervisor', nationality:'东帝汶 Timor-Leste', payType:'日薪 Daily', shift:'白班 Day', contact:'+670 7xx 0004', status:'在岗 On Duty'},
+  {name:'Carlos T.',        role:'餐饮主管 F&B Supervisor',   nationality:'东帝汶 Timor-Leste', payType:'日薪 Daily', shift:'晚班 Evening', contact:'+670 7xx 0005', status:'在岗 On Duty'},
+  {name:'Ana R.',           role:'前台接待 Front Desk Agent', nationality:'东帝汶 Timor-Leste', payType:'日薪 Daily', shift:'轮班 Rotating', contact:'+670 7xx 0006', status:'在岗 On Duty'},
+  {name:'Tiago X.',         role:'工程维护 Maintenance Technician', nationality:'东帝汶 Timor-Leste', payType:'日薪 Daily', shift:'白班 Day', contact:'+670 7xx 0007', status:'外勤 Out'},
+  {name:'Beatriz L.',       role:'管家 Guest Experience',    nationality:'葡萄牙 Portugal', payType:'月薪 Monthly', shift:'晚班 Evening', contact:'+670 7xx 0008', status:'在岗 On Duty'},
 ];
 
 const STATE = {
@@ -376,9 +423,10 @@ function render(id){
   const v = $('#view');
   const map = {
     dashboard:viewDashboard, rooms:viewRooms, frontdesk:viewFrontdesk, fnb:viewFnb,
-    housekeeping:viewHousekeeping, guest:viewGuest, procurement:viewProcurement,
+    housekeeping:viewHousekeeping, guest:viewGuest, analysis:viewAnalysis, procurement:viewProcurement,
     inventory:viewInventory, maintenance:viewMaintenance, staff:viewStaff,
-    approvals:viewApprovals, finance:viewFinance, tasks:viewTasks, reports:viewReports, contacts:viewContacts
+    approvals:viewApprovals, finance:viewFinance, tasks:viewTasks, reports:viewReports,
+    pr:viewPr, contacts:viewContacts
   };
   v.innerHTML = (map[id] || viewDashboard)();
   bind(id);
@@ -583,7 +631,7 @@ function viewHousekeeping(){
 /* ================= 视图：宾客关系 ================= */
 function viewGuest(){
   return `
-    <div class="view-head"><h2>宾客关系</h2><p>Guest CRM · 客史档案 / 偏好 / 反馈与投诉跟进</p></div>
+    <div class="view-head"><h2>宾客关系</h2><p>Guest CRM · 客史档案 / 偏好 / 反馈与投诉跟进 / 维护回访</p></div>
     <div class="card"><div class="table-wrap">
       <table>
         <thead><tr><th>客人 Guest</th><th>房号</th><th>等级 Level</th><th>偏好 Preferences</th><th>住期</th><th>联系方式</th><th>反馈 Feedback</th><th>状态</th></tr></thead>
@@ -601,7 +649,25 @@ function viewGuest(){
             </tr>`).join('')}
         </tbody>
       </table>
-    </div></div>`;
+    </div></div>
+    <div class="card section-gap">
+      <h3>客户维护记录 Care &amp; Follow-up</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>单号</th><th>客人 Guest</th><th>类型 Type</th><th>负责人 Owner</th><th>下次跟进 Next</th><th>状态</th><th>备注 Note</th></tr></thead>
+        <tbody>
+          ${CARE.map(c=>`
+            <tr>
+              <td class="serif">${c.id}</td>
+              <td>${esc(c.guest)}</td>
+              <td><span class="tag t-vip">${esc(c.type)}</span></td>
+              <td>${esc(c.owner)}</td>
+              <td class="muted">${esc(c.next)}</td>
+              <td><span class="tag ${c.status==='done'?'t-approved':'t-pending'}">${c.status==='done'?'已完成 Done':'待跟进 Pending'}</span></td>
+              <td class="muted">${esc(c.note)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
 }
 
 /* ================= 视图：采购 ================= */
@@ -700,15 +766,17 @@ function viewMaintenance(){
 /* ================= 视图：员工排班 ================= */
 function viewStaff(){
   return `
-    <div class="view-head"><h2>员工排班</h2><p>Staff &amp; Roster · 筹备团队 8 人，班次与在岗状态</p></div>
+    <div class="view-head"><h2>员工管理</h2><p>Staff Management · 团队 8 人，含国籍与记薪方式；班次与在岗状态</p></div>
     <div class="card"><div class="table-wrap">
       <table>
-        <thead><tr><th>姓名 Name</th><th>职位 Role</th><th>班次 Shift</th><th>联系方式 Contact</th><th>状态 Status</th></tr></thead>
+        <thead><tr><th>姓名 Name</th><th>职位 Role</th><th>国籍 Nationality</th><th>记薪方式 Pay Type</th><th>班次 Shift</th><th>联系方式 Contact</th><th>状态 Status</th></tr></thead>
         <tbody>
           ${STAFF.map(s=>`
             <tr>
               <td class="serif">${esc(s.name)}</td>
               <td>${esc(s.role)}</td>
+              <td>${esc(s.nationality)}</td>
+              <td><span class="tag t-cleaning">${esc(s.payType)}</span></td>
               <td>${esc(s.shift)}</td>
               <td class="muted">${esc(s.contact)}</td>
               <td><span class="tag ${s.status==='在岗 On Duty'?'t-available':'t-pending'}">${esc(s.status)}</span></td>
@@ -870,6 +938,133 @@ function viewReports(){
           <tr><td>待办 Tasks</td><td>${STATE.tasks.filter(t=>!t.done).length}</td><td>—</td><td>${STATE.tasks.filter(t=>t.done).length}</td></tr>
         </tbody>
       </table></div>
+    </div>`;
+}
+
+/* ================= 视图：客户分析 ================= */
+function viewAnalysis(){
+  const vip = GUEST_ANALYTICS.filter(g=>g.segment.includes('VIP')).length;
+  return `
+    <div class="view-head"><h2>客户行为分析</h2><p>Guest Analytics · 客群分层 / 消费偏好 / 复购与流失风险（示例数据）</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">58%</div><div class="label">复购率 Repeat Rate</div><div class="delta up">▲ 较上月 +4%</div></div>
+      <div class="card kpi"><div class="num">6</div><div class="label">VIP 高价值客 VIP Guests</div></div>
+      <div class="card kpi"><div class="num">$214</div><div class="label">人均消费 Avg Spend</div></div>
+      <div class="card kpi"><div class="num">3 类</div><div class="label">核心偏好 Preferences</div></div>
+    </div>
+    <div class="card section-gap"><div class="table-wrap">
+      <table>
+        <thead><tr><th>客群 Segment</th><th>人数 Guests</th><th>平均住晚 Avg Stay</th><th>人均消费 Avg Spend</th><th>主要渠道 Channel</th><th>复购 Repeat</th><th>趋势 Trend</th></tr></thead>
+        <tbody>
+          ${GUEST_ANALYTICS.map(g=>`
+            <tr>
+              <td class="serif">${esc(g.segment)}</td>
+              <td>${g.guests}</td>
+              <td>${g.avgStay} 晚</td>
+              <td>$${fmt(g.avgSpend)}</td>
+              <td class="muted">${esc(g.channel)}</td>
+              <td>${esc(g.repeat)}</td>
+              <td><span class="tag ${g.trend==='up'?'t-approved':g.trend==='down'?'t-rejected':'t-pending'}">${g.trend==='up'?'上升 Up':g.trend==='down'?'回落 Down':'平稳 Flat'}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div></div>
+    <div class="card section-gap">
+      <h3>客人行为明细 Guest Behavior</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>客人 Guest</th><th>入住次数 Visits</th><th>平均住晚</th><th>餐饮消费 F&B</th><th>偏好 Preferences</th><th>最近入住</th><th>流失风险 Risk</th></tr></thead>
+        <tbody>
+          ${BEHAVIOR.map(b=>`
+            <tr>
+              <td class="serif">${esc(b.name)}</td>
+              <td>${b.visits}</td>
+              <td>${b.avgNight} 晚</td>
+              <td>$${fmt(b.fnb)}</td>
+              <td>${esc(b.preference)}</td>
+              <td class="muted">${b.last}</td>
+              <td><span class="tag ${b.risk.startsWith('低')?'t-approved':b.risk.startsWith('中')?'t-pending':'t-rejected'}">${esc(b.risk)}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+/* ================= 视图：公关部 ================= */
+function viewPr(){
+  const pendingNews = PR_NEWS.filter(n=>n.status!=='已发布').length;
+  return `
+    <div class="view-head"><h2>公关部</h2><p>PR &amp; Media · 媒体关系 / 渠道合作 / 品牌活动 / 舆情回应</p></div>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="num">${PR_PARTNERS.length}</div><div class="label">合作渠道 Partners</div></div>
+      <div class="card kpi"><div class="num">${pendingNews}</div><div class="label">待跟进稿件 Pending News</div></div>
+      <div class="card kpi"><div class="num">${PR_EVENTS.length}</div><div class="label">品牌活动 Events</div></div>
+      <div class="card kpi"><div class="num">${PR_SENTIMENT.filter(s=>s.level==='待跟进').length}</div><div class="label">舆情待跟进 Alerts</div></div>
+    </div>
+    <div class="grid two-col section-gap">
+      <div class="card">
+        <h3>媒体与稿件 Press &amp; Releases</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>渠道 Outlet</th><th>标题 Title</th><th>日期</th><th>状态</th><th>备注</th></tr></thead>
+          <tbody>
+            ${PR_NEWS.map(n=>`
+              <tr>
+                <td>${esc(n.outlet)}</td>
+                <td>${esc(n.title)}</td>
+                <td class="muted">${n.date}</td>
+                <td><span class="tag ${n.status==='已发布'?'t-approved':'t-pending'}">${esc(n.status)}</span></td>
+                <td class="muted">${esc(n.note)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>合作渠道 Channel Partners</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>合作方 Partner</th><th>类型 Type</th><th>联系方式</th><th>状态</th></tr></thead>
+          <tbody>
+            ${PR_PARTNERS.map(p=>`
+              <tr>
+                <td class="serif">${esc(p.name)}</td>
+                <td>${esc(p.type)}</td>
+                <td class="muted">${esc(p.contact)}</td>
+                <td><span class="tag ${p.status==='合作中'?'t-approved':'t-pending'}">${esc(p.status)}</span></td>
+              </tr>`).join('')}
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="grid two-col section-gap">
+      <div class="card">
+        <h3>品牌活动 Brand Events</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>活动 Event</th><th>日期 Date</th><th>类型 Type</th><th>状态</th></tr></thead>
+          <tbody>
+            ${PR_EVENTS.map(e=>`
+              <tr>
+                <td>${esc(e.name)}</td>
+                <td class="muted">${e.date}</td>
+                <td>${esc(e.type)}</td>
+                <td><span class="tag t-pending">${esc(e.status)}</span></td>
+              </tr>`).join('')}
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>舆情记录 Sentiment Log</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>日期</th><th>来源</th><th>内容 Content</th><th>级别</th><th>回应 Response</th></tr></thead>
+          <tbody>
+            ${PR_SENTIMENT.map(s=>`
+              <tr>
+                <td class="muted">${s.date}</td>
+                <td class="muted">${esc(s.source)}</td>
+                <td>${esc(s.content)}</td>
+                <td><span class="tag ${s.level==='正面'?'t-approved':s.level==='待跟进'?'t-rejected':'t-pending'}">${esc(s.level)}</span></td>
+                <td class="muted">${esc(s.response)}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table></div>
+      </div>
     </div>`;
 }
 
