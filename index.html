@@ -38,7 +38,8 @@
     display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px;
     color:var(--muted); cursor:pointer; border:1px solid transparent; background:transparent; width:100%; text-align:left;
   }
-  .nav-item svg{width:18px; height:18px; flex-shrink:0}
+  .nav-item svg{width:10px; height:10px; flex-shrink:0}
+  .nav-dot{color:var(--gold)}
   .nav-item .t{display:flex; flex-direction:column}
   .nav-item .cn{font-size:14px; color:var(--text)}
   .nav-item .en{font-size:10px; letter-spacing:.12em; text-transform:uppercase}
@@ -48,7 +49,7 @@
   .side-foot{margin-top:auto; padding:16px 22px; font-size:11px; color:var(--muted); border-top:1px solid var(--line)}
 
   /* ===== 主区 ===== */
-  main{flex:1; min-width:0; display:flex; flex-direction:column}
+  main{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden}
   header{
     position:sticky; top:0; z-index:20; background:rgba(13,16,18,.92); backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line); padding:16px 28px; display:flex; align-items:center; justify-content:space-between;
@@ -127,8 +128,16 @@
   @media (max-width:1080px){
     .kpis{grid-template-columns:repeat(2,1fr)}
     .two-col{grid-template-columns:1fr}
-    aside{width:72px}
-    .brand .sub,.nav-item .t,.side-foot{display:none}
+    aside{width:112px}
+    .brand{padding:18px 12px 12px}
+    .brand .mark{font-size:16px}
+    .brand .sub{display:none}
+    nav{padding:10px 8px; gap:2px}
+    .nav-item{padding:9px 10px; gap:10px}
+    .nav-item .t{display:block}
+    .nav-item .en{display:none}
+    .nav-item .cn{font-size:13px}
+    .side-foot{display:none}
   }
 </style>
 </head>
@@ -479,7 +488,7 @@ function bind(id){
 function initNav(){
   $('#nav').innerHTML = NAV.map(n=>`
     <button class="nav-item" data-id="${n.id}" onclick="location.hash='#/${n.id}'">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" class="nav-dot"><circle cx="12" cy="12" r="2.5"/></svg>
       <span class="t"><span class="cn">${n.cn}</span><span class="en">${n.en}</span></span>
     </button>`).join('');
 }
